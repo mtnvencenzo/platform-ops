@@ -116,6 +116,8 @@ docker compose -f docker-compose-comfyui.yml up -d
 
 # Stop ComfyUI
 docker compose -f docker-compose-comfyui.yml down
+# or to unload models
+docker compose -f docker-compose-comfyui.yml stop 
 
 # View live logs
 docker logs -f comfyui
