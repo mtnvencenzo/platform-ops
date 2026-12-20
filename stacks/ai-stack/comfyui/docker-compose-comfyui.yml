@@ -1,0 +1,30 @@
+services:
+  comfyui:
+    image: rocm/pytorch:latest
+    container_name: comfyui
+    restart: unless-stopped
+    ports:
+      - "8188:8188"
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-990}"
+    security_opt:
+      - seccomp:unconfined
+    ipc: host
+    environment:
+      - HIP_VISIBLE_DEVICES=0
+    volumes:
+      - /mnt/dev-storage/comfyui/app:/workspace/ComfyUI
+      - /mnt/dev-storage/comfyui/models:/workspace/ComfyUI/models
+      - /mnt/dev-storage/comfyui/output:/workspace/ComfyUI/output
+    working_dir: /workspace
+    command: >
+      bash -c "
+      grep -vE '^(torch|torchvision|torchaudio)([<>=!~ ]|$)' /workspace/ComfyUI/requirements.txt > /tmp/req.txt &&
+      pip install --no-cache-dir -r /tmp/req.txt &&
+      cd /workspace/ComfyUI &&
+      python3 main.py --listen 0.0.0.0 --port 8188
+      "
