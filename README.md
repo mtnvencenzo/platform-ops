@@ -8,7 +8,7 @@ A collection of Kubernetes-first infrastructure stacks for local development env
 
 | Stack | Description |
 |-------|-------------|
-| [ai-stack](./stacks/ai-stack/README.md) | Local AI engineering environment with Ollama, Open WebUI, Qdrant vector database, and text embeddings; optional Langfuse Compose deployment is legacy |
+| [ai-stack](./stacks/ai-stack/README.md) | Local AI engineering environment with Ollama, Open WebUI, Qdrant, and text embeddings; includes a separate [ComfyUI image-generation setup](./stacks/ai-stack/comfyui/README.md) for AMD ROCm; optional Langfuse Compose deployment is legacy |
 | [azure-stack](./stacks/azure-stack/README.md) | Azure service emulators including Azurite (Blob/Queue/Table), CosmosDB, Event Hubs, Service Bus, SQL Server, and App Configuration |
 | [dapr-stack](./stacks/dapr-stack/README.md) | Dapr self-hosted runtime with placement and scheduler services for distributed application development |
 | [elastic-stack](./stacks/elastic-stack/README.md) | Elastic Stack with Elasticsearch, Elastic APM, Kibana, and OpenTelemetry Collector for observability |

@@ -18,8 +18,19 @@ For the full repository overview, see [the root README](../../README.md).
 
 - `k8s/`: Kubernetes manifests (Kustomize base for the stack)
 - `argocd/ai-stack-app.yaml`: Argo CD Application manifest
+- `comfyui/`: Standalone ComfyUI image-generation setup using Docker and ROCm
+- `models/`: Model-specific setup notes
 - `docker-compose.yml`: Legacy Docker Compose deployment (unmaintained)
 - `docker-compose-langfuse.yml`: Legacy optional Langfuse compose deployment (unmaintained)
+
+## Optional Image Generation with ComfyUI
+
+ComfyUI is a separate Docker Compose service for image generation; it is not included in the Kubernetes deployment above. The setup guide covers persistent storage, starting the ROCm-enabled container, downloading the FLUX.2 Dev (FP8) model files, and loading the workflow:
+
+- [ComfyUI and FLUX.2 setup](./comfyui/README.md)
+- [ComfyUI Docker Compose file](./comfyui/docker-compose-comfyui.yml)
+
+The guide is written for an AMD ROCm-compatible GPU. ComfyUI and host Ollama share GPU VRAM, so see the guide's VRAM management notes when running both.
 
 ## Kubernetes Deployment (Primary)
 
