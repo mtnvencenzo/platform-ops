@@ -124,3 +124,28 @@ docker logs -f comfyui
 git -C /mnt/dev-storage/comfyui/app pull
 docker compose -f docker-compose-comfyui.yml restart
 ```
+
+## Load the Workflow in ComfyUI
+
+1. Open **`http://localhost:8188`** in your browser and press **`R`** (or refresh the page) so ComfyUI indexes the newly downloaded `.safetensors` files.
+2. Open the **Templates** menu on the left sidebar (or **Workflow → Browse Templates** in the top bar), search for **`Flux.2`**, and select **Flux.2 Dev Text to Image**.
+3. Verify that the three loader nodes point to your downloaded files:
+   - **Load Diffusion Model (`UNETLoader`):** `flux2_dev_fp8mixed.safetensors`
+   - **Load CLIP (`CLIPLoader`):** `mistral_3_small_flux2_fp8.safetensors` *(with **Type** set to `flux2`)*
+   - **Load VAE (`VAELoader`):** `flux2-vae.safetensors`
+4. Set your desired resolution in the **EmptySD3LatentImage** (or **EmptyFlux2LatentImage**) node (any dimensions divisible by `16`, e.g., `1024 × 1024` for 1:1 square or `896 × 1120` for 4:5 portrait).
+
+---
+
+## Run a Test Cocktail Render
+
+1. Paste a prompt into the **CLIP Text Encode (Positive Prompt)** node:
+
+   ```text
+   Editorial food and drink photography of an Old Fashioned cocktail in a heavy cut-crystal rocks glass with a single large crystal-clear ice cube and an expressed orange peel twist, resting on a dark aged walnut bar top, fine condensation droplets on the glass, warm golden-hour backlighting refracting amber caustics onto the wood, 85mm macro lens, f/2.0, shallow depth of field, natural film grain
+   ```
+
+2. Click **Run** (or press `Ctrl + Enter`).
+   - **First run (cold start):** ~45–60 seconds while the text encoder and diffusion weights load onto the GPU.
+   - **Subsequent runs (warm):** ~15–25 seconds per image.
+3. Rendered PNGs are saved automatically to `/mnt/dev-storage/comfyui/output/`.
